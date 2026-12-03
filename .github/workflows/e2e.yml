@@ -46,7 +46,12 @@ jobs:
           node-version: 24
 
       - name: Build the debug APK
-        run: ./gradlew assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew assembleDebug && exit 0
+            sleep 20
+          done
+          exit 1
 
       - name: Install Appium
         run: |
