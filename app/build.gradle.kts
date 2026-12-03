@@ -17,7 +17,11 @@ val releaseStoreFile = signingValue("SETSLIP_STORE_FILE")
 
 android {
     namespace = "com.vedovatto.setslip"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.vedovatto.setslip"
